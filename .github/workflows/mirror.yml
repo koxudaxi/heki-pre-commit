@@ -1,7 +1,8 @@
 name: Mirror
 
 # Pins each new heki release on PyPI: commits the version and pushes the tag `v<version>`, which
-# `pre-commit autoupdate` picks up.
+# `pre-commit autoupdate` picks up. Each pin copies the hook definition (ids, entry, file types) of
+# heki's tag, and the run fails before it pushes if the definition differs from the pinned version's.
 on:
   schedule:
     - cron: "17 */6 * * *"
@@ -22,4 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           python3 scripts/mirror.py
+          python3 scripts/mirror.py --check
           git push origin HEAD:main --follow-tags
