@@ -8,7 +8,7 @@ of this repository pins the heki release of the same version.
 ```yaml
 repos:
   - repo: https://github.com/koxudaxi/heki-pre-commit
-    rev: v0.20.0
+    rev: v0.21.0
     hooks:
       - id: heki
 ```
