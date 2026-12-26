@@ -8,7 +8,7 @@
   entry: heki check
   args: [--touched]
   language: python
-  files: '(\.(py|pyi|toml)|(^|/)\.(hekiignore|gitignore|ignore))$'
+  files: '(\.(py|pyi|toml)|(^|/)(uv\.lock|\.(hekiignore|gitignore|ignore)))$'
   pass_filenames: true
   require_serial: true
   # Warnings do not fail `heki check`, and pre-commit hides the output of a hook that passes.
